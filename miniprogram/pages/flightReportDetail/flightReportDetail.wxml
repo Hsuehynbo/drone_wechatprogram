@@ -1,0 +1,103 @@
+<view class="container">
+  <scroll-view
+    scroll-y
+    class="scroll-container"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="loading-wrap" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="detail-card" wx:else>
+      <view class="status-bar">
+        <text class="status {{detail.report_status == 0 ? 'status-pending' : (detail.report_status == 1 ? 'status-approved' : 'status-rejected')}}">
+          {{detail.report_status == 0 ? '待审批' : (detail.report_status == 1 ? '已通过' : '已拒绝')}}
+        </text>
+      </view>
+
+      <view class="section">
+        <view class="section-title">报备人信息</view>
+        <view class="info-row">
+          <text class="label">姓名</text>
+          <text class="value">{{detail.user_name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">身份证号</text>
+          <text class="value">{{detail.user_id_card}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">联系电话</text>
+          <text class="value">{{detail.user_phone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">所属乡镇</text>
+          <text class="value">{{detail.user_town}}</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">无人机信息</view>
+        <view class="info-row">
+          <text class="label">无人机型号</text>
+          <text class="value">{{detail.drone_type}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">序列号SN</text>
+          <text class="value">{{detail.drone_sn}}</text>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">飞行信息</view>
+        <view class="info-row">
+          <text class="label">飞行日期</text>
+          <text class="value">{{detail.flight_date}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">飞行时段</text>
+          <text class="value">{{detail.flight_start_time}} - {{detail.flight_end_time}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">飞行高度</text>
+          <text class="value">{{detail.flight_height}} 米</text>
+        </view>
+        <view class="info-row">
+          <text class="label">飞行用途</text>
+          <text class="value">{{detail.flight_purpose}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">起飞位置</text>
+          <text class="value map-link" bindtap="viewMapLocation">{{detail.flight_address}} 📍</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.flight_latitude && detail.flight_longitude}}">
+          <text class="label">经纬度</text>
+          <text class="value">{{detail.flight_longitude}}, {{detail.flight_latitude}}</text>
+        </view>
+      </view>
+
+      <view class="section" wx:if="{{detail.flight_remark}}">
+        <view class="section-title">备注说明</view>
+        <view class="remark-content">{{detail.flight_remark}}</view>
+      </view>
+
+      <view class="section" wx:if="{{detail.report_status != 0}}">
+        <view class="section-title">审批信息</view>
+        <view class="info-row">
+          <text class="label">审批时间</text>
+          <text class="value">{{detail.approval_time_formatted || detail.approval_time}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.approval_remark}}">
+          <text class="label">审批备注</text>
+          <text class="value">{{detail.approval_remark}}</text>
+        </view>
+      </view>
+
+      <view class="info-row">
+        <text class="label">提交时间</text>
+        <text class="value">{{detail.create_time_formatted || detail.create_time}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

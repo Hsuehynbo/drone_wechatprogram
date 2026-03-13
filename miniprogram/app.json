@@ -1,0 +1,57 @@
+{
+  "cloud": true,
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/guide-detail/guide-detail",
+    "pages/register/register",
+    "pages/report/report",
+    "pages/myDrone/myDrone",
+    "pages/myReport/myReport",
+    "pages/reportDetail/reportDetail",
+    "pages/flightReportDetail/flightReportDetail",
+    "pages/admin/admin",
+    "pages/manageAdmin/manageAdmin",
+    "pages/noFlyZone/noFlyZone",
+    "pages/policy/policy",
+    "pages/initPoliceAdmin/initPoliceAdmin",
+    "pages/user-agreement/user-agreement",
+    "pages/privacy-policy/privacy-policy"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#007AFF",
+    "navigationBarTitleText": "无人机登记报备系统",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#666",
+    "selectedColor": "#007AFF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/myDrone/myDrone",
+        "text": "我的无人机"
+      },
+      {
+        "pagePath": "pages/myReport/myReport",
+        "text": "我的报备"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于选择飞行报备的起飞位置"
+    }
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation"
+  ],
+  "sitemapLocation": "sitemap.json"
+}

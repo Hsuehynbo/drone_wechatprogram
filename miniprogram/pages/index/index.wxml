@@ -1,0 +1,61 @@
+<view class="page">
+
+
+  <!-- 用户信息栏（已登录显示） -->
+  <view class="user-bar" wx:if="{{userInfo}}">
+    <text class="user-info">{{userInfo.nickname || '用户'}}</text>
+    <text class="logout-btn" bindtap="handleLogout">退出登录</text>
+  </view>
+
+
+
+  <!-- 操作指南 -->
+  <view class="guide-container">
+    <view class="section-title">📖 操作指南</view>
+    <swiper class="guide-swiper" indicator-dots="{{true}}" indicator-color="rgba(0,0,0,0.2)" indicator-active-color="#667eea" autoplay="{{false}}" interval="{{3000}}" duration="{{500}}">
+      <swiper-item wx:for="{{bannerItems}}" wx:key="index">
+        <view class="guide-item" bindtap="goGuideDetail" data-index="{{index}}">
+          <view class="guide-icon">{{item.icon}}</view>
+          <view class="guide-content">
+            <view class="guide-title">{{item.title}}</view>
+            <view class="guide-desc">{{item.desc}}</view>
+          </view>
+          <view class="guide-arrow">→</view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 登记和报备按钮 -->
+  <view class="action-buttons">
+    <button class="action-btn action-blue" bindtap="goRegister">
+      <view class="btn-icon">📝</view>
+      <view class="btn-text">无人机实名登记</view>
+    </button>
+    <button class="action-btn action-orange" bindtap="goReport">
+      <view class="btn-icon">🛫</view>
+      <view class="btn-text">起飞报备申请</view>
+    </button>
+  </view>
+
+  <!-- 政策法规 -->
+  <view class="policy-container">
+    <view class="section-title">📜 政策法规</view>
+    <view class="policy-list">
+      <view class="policy-item" bindtap="goPolicy" data-policy="1">
+        <view class="policy-icon">📋</view>
+        <view class="policy-content">
+          <view class="policy-title">无人驾驶航空器飞行管理暂行条例</view>
+        </view>
+        <view class="policy-arrow">→</view>
+      </view>
+      <view class="policy-item" bindtap="goPolicy" data-policy="2">
+        <view class="policy-icon">⚖️</view>
+        <view class="policy-content">
+          <view class="policy-title">浙江省无人驾驶航空器公共安全管理规定</view>
+        </view>
+        <view class="policy-arrow">→</view>
+      </view>
+    </view>
+  </view>
+</view>

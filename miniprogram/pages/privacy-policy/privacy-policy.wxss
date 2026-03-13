@@ -1,0 +1,153 @@
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60rpx 40rpx 40rpx;
+}
+
+.header-content {
+  text-align: center;
+}
+
+.icon {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 2rpx;
+}
+
+.content-scroll {
+  height: calc(100vh - 240rpx);
+}
+
+.content {
+  padding: 30rpx;
+}
+
+.section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid #667eea;
+}
+
+.section-item {
+  margin-bottom: 24rpx;
+}
+
+.section-item:last-child {
+  margin-bottom: 0;
+}
+
+.item-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #667eea;
+  margin-bottom: 12rpx;
+  line-height: 1.6;
+}
+
+.item-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.intro {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  border-left: 6rpx solid #667eea;
+}
+
+.intro-text {
+  font-size: 26rpx;
+  color: #555;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.warning {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.08) 0%, rgba(255, 152, 0, 0.08) 100%);
+  border: 2rpx solid #ffc107;
+}
+
+.warning-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ff9800;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.warning-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.contact {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+}
+
+.contact-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 16rpx;
+}
+
+.contact-text {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  line-height: 1.6;
+}
+
+.contact-item {
+  font-size: 26rpx;
+  color: #555;
+  margin-bottom: 12rpx;
+  line-height: 1.6;
+}
+
+.footer {
+  text-align: center;
+  padding: 30rpx;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #999;
+}
+

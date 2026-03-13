@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="icon">📋</text>
+      <text class="title">用户服务协议</text>
+      <text class="subtitle">User Service Agreement</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="content-scroll">
+    <view class="content">
+      <view class="section">
+        <view class="section-title">总则</view>
+        <view class="section-item">
+          <view class="item-title">1.1 法律合规</view>
+          <view class="item-text">用户承诺在使用本服务时，严格遵守《中华人民共和国民用无人驾驶航空器飞行管理暂行条例》、《浙江省无人驾驶航空器公共安全管理规定》等相关法律法规。</view>
+        </view>
+        <view class="section-item">
+          <view class="item-title">1.2 信息真实性</view>
+          <view class="item-text">用户应提供真实、准确、完整的个人信息，如信息发生变更，应及时更新。</view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">用户义务</view>
+        <view class="section-item">
+          <view class="item-title">2.1 合法使用</view>
+          <view class="item-text">用户不得利用本服务从事任何违法违规活动，包括但不限于未经许可飞行、干扰航空器、危害公共安全等。</view>
+        </view>
+        <view class="section-item">
+          <view class="item-title">2.2 账户责任</view>
+          <view class="item-text">用户应对其账户下的所有行为负责，妥善保管账户信息，不得转借或转让他人使用。</view>
+        </view>
+        <view class="section-item">
+          <view class="item-title">2.3 登记报备</view>
+          <view class="item-text">用户应按照规定进行无人机实名登记和飞行报备，确保飞行活动合法合规。</view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">服务内容</view>
+        <view class="section-item">
+          <view class="item-title">3.1 平台服务</view>
+          <view class="item-text">本平台为用户提供无人机实名登记、飞行报备、设备管理等服务。</view>
+        </view>
+        <view class="section-item">
+          <view class="item-title">3.2 信息提供</view>
+          <view class="item-text">用户应按照平台要求提供相关资料和信息，确保信息真实有效。</view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">责任限制</view>
+        <view class="section-item">
+          <view class="item-title">4.1 信息真实性责任</view>
+          <view class="item-text">因用户提供虚假信息导致的后果，包括但不限于审核不通过、法律责任等，由用户自行承担。</view>
+        </view>
+        <view class="section-item">
+          <view class="item-title">4.2 违规飞行责任</view>
+          <view class="item-text">用户违规飞行造成的损失和法律责任，由用户承担，平台不承担任何责任。</view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">协议修改</view>
+        <view class="section-item">
+          <view class="item-title">5.1 修改权利</view>
+          <view class="item-text">本平台有权根据业务需要修改本协议，修改后的协议一经公布即生效。</view>
+        </view>
+        <view class="section-item">
+          <view class="item-title">5.2 继续使用</view>
+          <view class="item-text">用户继续使用本服务即表示同意修改后的协议内容。</view>
+        </view>
+      </view>
+
+      <view class="section warning">
+        <view class="warning-title">⚠️ 特别提示</view>
+        <view class="warning-text">请您仔细阅读本协议，特别是关于用户义务和责任限制的条款。使用本服务即表示您已阅读、理解并同意接受本协议的所有条款。</view>
+      </view>
+
+      <view class="footer">
+        <text class="footer-text">最后更新日期：2024年1月</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

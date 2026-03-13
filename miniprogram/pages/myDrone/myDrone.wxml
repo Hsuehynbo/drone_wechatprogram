@@ -1,0 +1,90 @@
+<view class="container">
+  <view class="header">
+    <text class="title">我的无人机登记</text>
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty-wrap" wx:elif="{{!droneList.length}}">
+    <image src="/images/empty.png" class="empty-icon" mode="aspectFit" />
+    <text class="empty-tip">暂无登记记录</text>
+    <button class="action-btn" bindtap="gotoRegister">去登记</button>
+  </view>
+
+  <view class="drone-list" wx:else>
+    <view class="drone-item" wx:for="{{droneList}}" wx:key="id" bindtap="viewDetail" data-item="{{item}}">
+      <view class="item-header">
+        <text class="drone-type">{{item.drone_brand}} {{item.drone_model}}</text>
+        <text class="status {{item.approval_status == 0 ? 'status-pending' : (item.approval_status == 1 ? 'status-approved' : 'status-rejected')}}">
+          {{item.approval_status == 0 ? '待审批' : (item.approval_status == 1 ? '已通过' : '已拒绝')}}
+        </text>
+      </view>
+
+      <view class="item-body">
+        <view class="info-row">
+          <text class="label">SN码：</text>
+          <text class="value">{{item.sn}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">飞控序列号：</text>
+          <text class="value">{{item.flight_controller_sn}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">UOM标识：</text>
+          <text class="value">{{item.uom_id}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">UOM状态：</text>
+          <text class="value">{{item.uom_status}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">平台分类：</text>
+          <text class="value">{{item.platform_type}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">空机重量：</text>
+          <text class="value">{{item.weight_category}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">保险状态：</text>
+          <text class="value">{{item.insurance_status}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.insurance_status == '已购买' && item.insurance_end_date}}">
+          <text class="label">保险结束日期：</text>
+          <text class="value">{{item.insurance_end_date}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">使用用途：</text>
+          <text class="value">{{item.use_purpose}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">乡镇：</text>
+          <text class="value">{{item.town}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">联系电话：</text>
+          <text class="value">{{item.phone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">登记时间：</text>
+          <text class="value">{{item.create_time}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.approval_status == 2 && item.approval_remark}}">
+          <text class="label">拒绝原因：</text>
+          <text class="value reject-remark">{{item.approval_remark}}</text>
+        </view>
+      </view>
+
+      <view class="item-footer">
+        <text class="detail-hint">点击查看详情 ></text>
+        <button class="edit-btn" wx:if="{{item.approval_status == 2}}" catchtap="editItem" data-id="{{item.id}}">去修改</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab-btn" bindtap="gotoRegister">
+    <text class="fab-text">+</text>
+  </view>
+</view>

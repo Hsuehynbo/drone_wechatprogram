@@ -1,0 +1,126 @@
+<view class="container">
+  <view class="header">
+    <view class="title">管理员管理</view>
+    <view class="subtitle">超级管理员可以查看和管理所有管理员账号</view>
+  </view>
+
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索用户名或真实姓名"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearch"
+    />
+    <button class="search-btn" bindtap="onSearch" size="mini">搜索</button>
+  </view>
+
+  <view class="actions">
+    <button class="action-btn primary" bindtap="showAddModal">
+      <text>添加管理员</text>
+    </button>
+  </view>
+
+  <view class="admin-list">
+    <view class="admin-card" wx:for="{{adminList}}" wx:key="id">
+      <view class="admin-header">
+        <view class="admin-info">
+          <view class="admin-name">{{item.real_name || item.username}}</view>
+          <view class="admin-username">@{{item.username}}</view>
+        </view>
+        <view class="admin-role">
+          <text class="role-tag {{item.role_type === 1 ? 'super' : 'normal'}}">
+            {{item.role_type === 1 ? '超级管理员' : '普通管理员'}}
+          </text>
+          <text wx:if="{{item.police_station}}" class="police-tag">{{item.police_station}}</text>
+        </view>
+      </view>
+
+      <view class="admin-details">
+        <view class="detail-item">
+          <text class="label">单位：</text>
+          <text class="value">{{item.real_name || '未设置'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="label">手机号：</text>
+          <text class="value">{{item.phone || '未设置'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="label">状态：</text>
+          <text class="value {{item.status === 1 ? 'active' : 'inactive'}}">
+            {{item.status === 1 ? '正常' : '禁用'}}
+          </text>
+        </view>
+        <view class="detail-item" wx:if="{{item.managedTowns}}">
+          <text class="label">管辖范围：</text>
+          <text class="value">{{item.managedTowns}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="label">创建时间：</text>
+          <text class="value">{{item.create_time}}</text>
+        </view>
+      </view>
+
+      <view class="admin-footer">
+        <button class="footer-btn edit-btn" size="mini" bindtap="showEditModal" data-item="{{item}}">
+          编辑
+        </button>
+        <button class="footer-btn delete-btn" size="mini" bindtap="deleteAdmin" data-id="{{item.id}}">
+          删除
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{adminList.length === 0 && !loading}}">
+    <text class="empty-text">暂无管理员数据</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>
+
+<!-- 添加/编辑管理员弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal">
+  <view class="modal-container" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{editingAdmin ? '编辑管理员' : '添加管理员'}}</text>
+      <text class="modal-close" bindtap="hideModal">×</text>
+    </view>
+    <form bindsubmit="{{editingAdmin ? 'updateAdmin' : 'addAdmin'}}">
+      <view class="form-item">
+        <text class="form-label">账号：</text>
+        <input class="form-input" name="username" placeholder="请输入账号" value="{{editingAdmin ? editingAdmin.username : ''}}" />
+      </view>
+      <view class="form-item" wx:if="{{!editingAdmin}}">
+        <text class="form-label">密码：</text>
+        <input class="form-input" name="password" placeholder="请输入密码" type="password" />
+      </view>
+      <view class="form-item" wx:if="{{editingAdmin}}">
+        <text class="form-label">新密码：</text>
+        <input class="form-input" name="newPassword" placeholder="不修改请留空" type="password" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">单位：</text>
+        <input class="form-input" name="realName" placeholder="请输入单位" value="{{editingAdmin ? editingAdmin.real_name : ''}}" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">手机号：</text>
+        <input class="form-input" name="phone" placeholder="请输入手机号（选填）" type="number" value="{{editingAdmin ? editingAdmin.phone : ''}}" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">角色类型：</text>
+        <picker name="roleType" mode="selector" range="{{['超级管理员', '普通管理员']}}" bindchange="onRoleTypeChange" value="{{roleTypeIndex}}">
+          <view class="form-input picker-display">
+            {{['超级管理员', '普通管理员'][roleTypeIndex] || '超级管理员'}}
+          </view>
+        </picker>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideModal">取消</button>
+        <button form-type="submit" class="submit-btn">{{editingAdmin ? '保存修改' : '确认添加'}}</button>
+      </view>
+    </form>
+  </view>
+</view>

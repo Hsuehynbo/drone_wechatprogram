@@ -1,0 +1,178 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">无人机起飞报备申请</view>
+
+  <!-- 表单卡片 -->
+  <view class="form-card">
+    <!-- 1. 身份信息（从选中无人机记录中拉取，只读） -->
+    <view class="info-section" wx:if="{{approvedDrones.length > 0}}">
+      <view class="section-title">报备人信息</view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">姓名：</text>
+          <text class="info-value">{{currentUserInfo.name || '加载中...'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">身份证号：</text>
+          <text class="info-value">{{currentUserInfo.id_card || '未填写'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">联系电话：</text>
+          <text class="info-value">{{currentUserInfo.phone || '加载中...'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">所属乡镇：</text>
+          <text class="info-value">{{currentUserInfo.town || '加载中...'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 2. 已审核无人机选择（仅显示 approval_status=1 的） -->
+    <view class="form-section">
+      <view class="section-title">已审核无人机 <text class="required">*</text></view>
+
+      <!-- 无通过审核无人机时的提示 -->
+      <view class="no-drone-tip" wx:if="{{approvedDrones.length === 0}}">
+        <text class="tip-text">暂无审批通过的无人机</text>
+        <text class="tip-subtext">请先完成无人机实名登记并等待审核通过</text>
+        <button class="to-register-btn" bindtap="gotoRegister">去实名登记</button>
+      </view>
+
+      <!-- 有通过审核无人机时的选择器 -->
+      <view wx:else>
+        <picker
+          bindchange="onDroneChange"
+          value="{{selectedDroneIndex}}"
+          range-key="{{droneDisplayKey}}"
+          range="{{approvedDrones}}"
+        >
+          <view class="picker-wrap">
+            <text class="picker-text">{{selectedDroneDisplay || '请选择无人机'}}</text>
+            <text class="picker-subtext" wx:if="{{approvedDrones[selectedDroneIndex] && approvedDrones[selectedDroneIndex].sn}}">SN：{{approvedDrones[selectedDroneIndex].sn}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 3. 飞行报备信息（仅当有通过无人机时显示） -->
+    <view class="form-section" wx:if="{{approvedDrones.length > 0}}">
+      <view class="section-title">飞行报备信息</view>
+
+      <!-- 起飞位置（地图选点） -->
+      <view class="form-item">
+        <label class="item-label">起飞位置 <text class="required">*</text></label>
+        <view class="map-container" bindtap="chooseLocation">
+          <view class="map-placeholder" wx:if="{{!flightForm.location.address}}">
+            <text class="map-icon-large">📍</text>
+            <text class="map-tip">点击选择起飞位置</text>
+            <text class="map-subtip">搜索位置后，点击右下角"完成"按钮确认</text>
+          </view>
+          <view class="map-info" wx:else>
+            <view class="map-header">
+              <text class="map-icon-small">📍</text>
+              <text class="map-address-title">已选择位置</text>
+            </view>
+            <text class="address-text">{{flightForm.location.address}}</text>
+            <view class="map-coord-info" wx:if="{{flightForm.location.latitude && flightForm.location.longitude}}">
+              <text class="coord-label">经纬度：</text>
+              <text class="coord-value">{{flightForm.location.latitude}}°N, {{flightForm.location.longitude}}°E</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 飞行日期 -->
+      <view class="form-item">
+        <label class="item-label">飞行日期 <text class="required">*</text></label>
+        <picker
+          mode="date"
+          bindchange="onDateChange"
+          value="{{flightForm.flightDate}}"
+          start="{{today}}"
+        >
+          <view class="picker-wrap">
+            <text class="picker-text">{{flightForm.flightDate || '请选择飞行日期'}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 飞行时段 -->
+      <view class="form-item time-range-item">
+        <label class="item-label">飞行时段 <text class="required">*</text></label>
+        <view class="time-picker-wrap">
+          <picker
+            mode="time"
+            bindchange="onStartTimeChange"
+            value="{{flightForm.startTime}}"
+          >
+            <view class="time-picker">
+              <text>{{flightForm.startTime || '开始时间'}}</text>
+            </view>
+          </picker>
+          <text class="time-separator">-</text>
+          <picker
+            mode="time"
+            bindchange="onEndTimeChange"
+            value="{{flightForm.endTime}}"
+          >
+            <view class="time-picker">
+              <text>{{flightForm.endTime || '结束时间'}}</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 飞行高度 -->
+      <view class="form-item">
+        <label class="item-label">飞行高度（米） <text class="required">*</text></label>
+        <input
+          class="item-input"
+          type="number"
+          placeholder="请输入0-120米之间的高度"
+          value="{{flightForm.flightHeight}}"
+          bindinput="onInputChange"
+          data-field="flightHeight"
+          maxlength="3"
+        />
+      </view>
+
+      <!-- 飞行用途 -->
+      <view class="form-item">
+        <label class="item-label">飞行用途 <text class="required">*</text></label>
+        <picker
+          bindchange="onPurposeChange"
+          value="{{selectedPurposeIndex}}"
+          range="{{purposeList}}"
+        >
+          <view class="picker-wrap">
+            <text class="picker-text">{{purposeList[selectedPurposeIndex] || '请选择飞行用途'}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 备注说明 -->
+      <view class="form-item">
+        <label class="item-label">备注说明</label>
+        <textarea
+          class="item-textarea"
+          placeholder="请填写特殊飞行需求或注意事项（选填）"
+          value="{{flightForm.remark}}"
+          bindinput="onInputChange"
+          data-field="remark"
+          maxlength="500"
+        ></textarea>
+      </view>
+    </view>
+
+    <!-- 提交按钮（仅当有通过无人机时显示） -->
+    <button
+      class="submit-btn"
+      bindtap="submitReport"
+      loading="{{isSubmitting}}"
+      disabled="{{approvedDrones.length === 0 || isSubmitting}}"
+      wx:if="{{approvedDrones.length > 0}}"
+    >
+      提交报备申请
+    </button>
+  </view>
+</view>

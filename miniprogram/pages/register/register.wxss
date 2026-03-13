@@ -1,0 +1,228 @@
+/* 全局页面容器 */
+.container {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+}
+
+/* 表单卡片主体 */
+.form-wrap {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+/* 表单标题 */
+.form-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 50rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 表单项通用布局 */
+.form-item {
+  margin-bottom: 36rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* 标签样式 */
+.label {
+  font-size: 28rpx;
+  color: #374151;
+  font-weight: 500;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+}
+
+/* 必填红星 */
+.red {
+  color: #f53f3f;
+  margin-left: 8rpx;
+  font-size: 28rpx;
+}
+
+/* 输入框样式 */
+.input {
+  height: 80rpx;
+  padding: 0 20rpx;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+  background-color: #fafbfc;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+/* 模型选择器布局 */
+.model-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.model-input {
+  height: 80rpx;
+  padding: 0 20rpx;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+  background-color: #fafbfc;
+  box-sizing: border-box;
+  margin-top: 12rpx;
+}
+
+.input:focus {
+  border-color: #4096ff;
+  background-color: #ffffff;
+}
+
+/* 选择器文本样式 */
+.picker-text {
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 20rpx;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+  background-color: #fafbfc;
+  box-sizing: border-box;
+}
+
+/* 图片上传项间距调整 */
+.img-item {
+  margin-bottom: 40rpx;
+}
+
+/* 上传盒子容器 */
+.upload-box {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 上传按钮样式 */
+.upload-btn {
+  width: 240rpx;
+  height: 180rpx;
+  border: 2rpx dashed #c9cdd4;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fafbfc;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.upload-btn:active {
+  background-color: #f0f2f5;
+  border-color: #4096ff;
+}
+
+.upload-tip {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+/* 图片显示容器 */
+.img-wrap {
+  position: relative;
+  width: 240rpx;
+  height: 180rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  border: 2rpx solid #e5e7eb;
+  box-sizing: border-box;
+}
+
+/* 上传后图片 */
+.upload-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* 删除按钮 */
+.del-btn {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 44rpx;
+  height: 44rpx;
+  background-color: #f53f3f;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  line-height: 1;
+  z-index: 10;
+}
+
+/* 按钮组 */
+.button-group {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+/* 暂存按钮 */
+.draft-btn {
+  flex: 1;
+  height: 88rpx;
+  background: linear-gradient(135deg, #718096, #4a5568);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 20rpx;
+  border: none;
+  box-shadow: 0 8rpx 16rpx rgba(113, 128, 150, 0.25);
+}
+
+.draft-btn::after {
+  border: none;
+}
+
+.draft-btn:active {
+  opacity: 0.85;
+}
+
+/* 提交按钮 */
+.submit-btn {
+  flex: 1;
+  height: 88rpx;
+  background: linear-gradient(135deg, #4096ff, #3383e0);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 20rpx;
+  border: none;
+  box-shadow: 0 8rpx 16rpx rgba(64, 150, 255, 0.25);
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn:active {
+  opacity: 0.85;
+}
+
+/* 输入框占位符样式 */
+.input::placeholder {
+  color: #9ca3af;
+  font-size: 26rpx;
+}

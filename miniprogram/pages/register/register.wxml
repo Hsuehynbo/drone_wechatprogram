@@ -1,0 +1,267 @@
+<view class="container">
+  <view class="form-wrap">
+    <view class="form-title">{{editId ? '修改无人机登记申请' : '云和县无人机实名登记'}}</view>
+
+
+    <!-- 所属类别：个人/单位 -->
+    <view class="form-item">
+      <label class="label">所属类别 <text class="red">*</text></label>
+      <picker bindchange="bindOwnerTypeChange" value="{{ownerTypeIndex}}" range="{{ownerTypeList}}">
+        <view class="picker-text">{{ownerTypeList[ownerTypeIndex]}}</view>
+      </picker>
+    </view>
+
+    <!-- 姓名/单位名称 -->
+    <view class="form-item">
+      <label class="label">{{ownerTypeList[ownerTypeIndex] || '姓名'}} <text class="red">*</text></label>
+      <input
+        class="input"
+        placeholder="{{ownerTypeList[ownerTypeIndex] === '个人所有' ? '请输入真实姓名' : '请输入单位名称'}}"
+        bindinput="onInputChange"
+        data-field="name"
+        value="{{form.name}}"
+      />
+    </view>
+
+    <!-- 联系电话 -->
+    <view class="form-item">
+      <label class="label">联系电话 <text class="red">*</text></label>
+      <input
+        class="input"
+        placeholder="请输入联系电话"
+        type="number"
+        maxlength="11"
+        bindinput="onInputChange"
+        data-field="phone"
+        value="{{form.phone}}"
+      />
+    </view>
+
+    <!-- 负责人姓名（单位时显示） -->
+    <view class="form-item" wx:if="{{ownerTypeList[ownerTypeIndex] === '单位所有'}}">
+      <label class="label">负责人姓名</label>
+      <input
+        class="input"
+        placeholder="请输入负责人真实姓名"
+        bindinput="onInputChange"
+        data-field="contact_name"
+        value="{{form.contact_name}}"
+      />
+    </view>
+
+    <!-- 负责人身份证号（单位时显示） -->
+    <view class="form-item" wx:if="{{ownerTypeList[ownerTypeIndex] === '单位所有'}}">
+      <label class="label">负责人身份证号</label>
+      <input
+        class="input"
+        placeholder="请输入18位身份证号"
+        maxlength="18"
+        bindinput="onInputChange"
+        data-field="contact_id_card"
+        value="{{form.contact_id_card}}"
+      />
+    </view>
+
+    <!-- 身份证号（个人时显示） -->
+    <view class="form-item" wx:if="{{ownerTypeList[ownerTypeIndex] === '个人所有'}}">
+      <label class="label">身份证号</label>
+      <input
+        class="input"
+        placeholder="请输入18位身份证号"
+        maxlength="18"
+        bindinput="onInputChange"
+        data-field="id_card"
+        value="{{form.id_card}}"
+      />
+    </view>
+
+    <!-- UOM实名登记标识 -->
+    <view class="form-item">
+      <label class="label">UOM实名登记标识 <text class="red">*</text></label>
+      <input
+        class="input"
+        placeholder="请输入UOM实名登记标识"
+        bindinput="onInputChange"
+        data-field="uom_id"
+        value="{{form.uom_id}}"
+      />
+    </view>
+
+    <!-- UOM无人机登记状态 -->
+    <view class="form-item">
+      <label class="label">UOM登记状态 <text class="red">*</text></label>
+      <picker bindchange="bindUomStatusChange" value="{{uomStatusIndex}}" range="{{uomStatusList}}">
+        <view class="picker-text">{{uomStatusList[uomStatusIndex] || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <!-- 无人机品牌 -->
+    <view class="form-item">
+      <label class="label">无人机品牌 <text class="red">*</text></label>
+      <picker bindchange="bindBrandChange" value="{{brandIndex}}" range="{{brands}}" range-key="name">
+        <view class="picker-text">{{brands[brandIndex] ? brands[brandIndex].name : '请选择品牌'}}</view>
+      </picker>
+    </view>
+
+    <!-- 产品型号 -->
+    <view class="form-item">
+      <label class="label">产品型号 <text class="red">*</text></label>
+      <picker bindchange="bindModelChange" value="{{modelIndex}}" range="{{filteredModels}}" range-key="name">
+        <view class="picker-text">{{isOtherModel ? (customModelInput || '请输入型号') : (filteredModels[modelIndex].name || '请选择型号')}}</view>
+      </picker>
+    </view>
+
+    <!-- 自定义型号输入（选择"其他"时显示） -->
+    <view class="form-item" wx:if="{{isOtherModel}}">
+      <label class="label">自定义型号 <text class="red">*</text></label>
+      <input
+        class="input"
+        placeholder="请输入无人机型号"
+        bindinput="onCustomModelInput"
+        value="{{customModelInput}}"
+      />
+    </view>
+
+    <!-- 基于平台构型的分类 -->
+    <view class="form-item">
+      <label class="label">平台分类 <text class="red">*</text></label>
+      <picker bindchange="bindPlatformChange" value="{{platformIndex}}" range="{{platforms}}">
+        <view class="picker-text">{{platforms[platformIndex] || '请选择平台'}}</view>
+      </picker>
+    </view>
+
+    <!-- 无人机重量 -->
+    <view class="form-item">
+      <label class="label">空机重量 <text class="red">*</text></label>
+      <input
+        class="input"
+        placeholder="请输入空机重量"
+        bindinput="onInputChange"
+        data-field="weight_category"
+        value="{{form.weight_category}}"
+      />
+    </view>
+
+    <!-- 无人机唯一产品识别码（SN码） -->
+    <view class="form-item">
+      <label class="label">无人机SN码 <text class="red">*</text></label>
+      <input
+        class="input"
+        placeholder="请输入机身SN码"
+        bindinput="onInputChange"
+        data-field="sn"
+        value="{{form.sn}}"
+      />
+    </view>
+
+    <!-- 飞控序列号码 -->
+    <view class="form-item">
+      <label class="label">飞控序列号 <text class="red">*</text></label>
+      <input
+        class="input"
+        placeholder="请输入飞控序列号"
+        bindinput="onInputChange"
+        data-field="flight_controller_sn"
+        value="{{form.flight_controller_sn}}"
+      />
+    </view>
+
+    <!-- 购买保险状态 -->
+    <view class="form-item">
+      <label class="label">购买保险状态 <text class="red">*</text></label>
+      <picker bindchange="bindInsuranceChange" value="{{insuranceIndex}}" range="{{insuranceStatus}}" range-key="name">
+        <view class="picker-text">{{insuranceStatus[insuranceIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+
+    <!-- 保险结束日期（仅当选择"已购买"时显示） -->
+    <view class="form-item" wx:if="{{form.insurance_status === '已购买'}}">
+      <label class="label">保险结束日期 <text class="red">*</text></label>
+      <picker
+        mode="date"
+        bindchange="bindInsuranceEndDateChange"
+        value="{{form.insurance_end_date}}"
+      >
+        <view class="picker-text">{{form.insurance_end_date || '请选择结束日期'}}</view>
+      </picker>
+    </view>
+
+    <!-- 基于用途分类 -->
+    <view class="form-item">
+      <label class="label">使用用途 <text class="red">*</text></label>
+      <picker bindchange="bindPurposeChange" value="{{purposeIndex}}" range="{{purposeCategories}}" range-key="name">
+        <view class="picker-text">{{purposeCategories[purposeIndex].name || '请选择用途'}}</view>
+      </picker>
+    </view>
+
+    <!-- 所属乡镇/街道 -->
+    <view class="form-item">
+      <label class="label">所属乡镇/街道 <text class="red">*</text></label>
+      <picker bindchange="bindTownChange" value="{{townIndex}}" range-key="town_name" range="{{townList}}">
+        <view class="picker-text">{{form.town}}</view>
+      </picker>
+    </view>
+
+    <!-- 详细地址 -->
+    <view class="form-item">
+      <label class="label">详细居住地址 <text class="red">*</text></label>
+      <input
+        class="input"
+        placeholder="请填写门牌号等详细地址"
+        bindinput="onInputChange"
+        data-field="address"
+        value="{{form.address}}"
+      />
+    </view>
+
+
+
+    <!-- 无人机整机照片 -->
+    <view class="form-item img-item">
+      <label class="label">无人机整机照片 <text class="red">*</text></label>
+      <view class="upload-box">
+        <view wx:if="{{!form.drone_img_url}}" class="upload-btn" bindtap="chooseImage" data-type="drone">
+          <text class="upload-tip">点击上传</text>
+        </view>
+        <view wx:else class="img-wrap" bindtap="previewImage" data-src="{{form.drone_img_url}}">
+          <image src="{{form.drone_img_url}}" class="upload-img" mode="aspectFit"></image>
+          <view class="del-btn" bindtap="deleteImage" data-type="drone">×</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 无人机SN码实拍照 -->
+    <view class="form-item img-item">
+      <label class="label">无人机SN码实拍照 <text class="red">*</text></label>
+      <view class="upload-box">
+        <view wx:if="{{!form.drone_sn_img_url}}" class="upload-btn" bindtap="chooseImage" data-type="snImg">
+          <text class="upload-tip">点击上传</text>
+        </view>
+        <view wx:else class="img-wrap" bindtap="previewImage" data-src="{{form.drone_sn_img_url}}">
+          <image src="{{form.drone_sn_img_url}}" class="upload-img" mode="aspectFit"></image>
+          <view class="del-btn" bindtap="deleteImage" data-type="snImg">×</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- UOM登记截图 -->
+    <view class="form-item img-item">
+      <label class="label">UOM登记截图 <text class="red">*</text></label>
+      <view class="upload-box">
+        <view wx:if="{{!form.uom_screenshot_url}}" class="upload-btn" bindtap="chooseImage" data-type="uomScreenshot">
+          <text class="upload-tip">点击上传</text>
+        </view>
+        <view wx:else class="img-wrap" bindtap="previewImage" data-src="{{form.uom_screenshot_url}}">
+          <image src="{{form.uom_screenshot_url}}" class="upload-img" mode="aspectFit"></image>
+          <view class="del-btn" bindtap="deleteImage" data-type="uomScreenshot">×</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 按钮组 -->
+    <view class="button-group">
+      <button class="draft-btn" bindtap="saveDraft" disabled="{{isSavingDraft}}">{{isSavingDraft ? '保存中...' : '暂存草稿'}}</button>
+      <button class="submit-btn" bindtap="submitForm" loading="{{isSubmitting}}">提交登记</button>
+    </view>
+  </view>
+</view>

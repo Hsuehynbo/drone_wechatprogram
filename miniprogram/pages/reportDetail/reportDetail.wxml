@@ -1,0 +1,202 @@
+<view class="container">
+  <scroll-view
+    scroll-y
+    class="scroll-container"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="header">
+      <text class="title">登记详情</text>
+    </view>
+
+    <!-- 加载中提示 -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 无数据提示 -->
+    <view class="empty" wx:if="{{!loading && !detail.id}}">
+      <text>暂无报备信息</text>
+      <button bindtap="navigateBack">返回</button>
+    </view>
+
+      <!-- 核心：渲染数据库拉取的报备信息 -->
+    <view class="detail-wrap" wx:if="{{!loading && detail.id}}">
+      <!-- 基础信息区域 -->
+      <view class="base-info">
+        <view class="info-row">
+          <text class="label">登记ID：</text>
+          <text class="value">{{detail.id}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">所属类别：</text>
+          <text class="value">{{detail.owner_type}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">姓名/单位名称：</text>
+          <text class="value">{{detail.name}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.id_card}}">
+          <text class="label">身份证号：</text>
+          <text class="value">{{detail.id_card}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.contact_name}}">
+          <text class="label">负责人姓名：</text>
+          <text class="value">{{detail.contact_name}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.contact_id_card}}">
+          <text class="label">负责人身份证：</text>
+          <text class="value">{{detail.contact_id_card}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">联系电话：</text>
+          <text class="value">{{detail.phone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">所属乡镇/街道：</text>
+          <text class="value">{{detail.town}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">详细地址：</text>
+          <text class="value">{{detail.address}}</text>
+        </view>
+      </view>
+
+      <!-- 无人机信息区域 -->
+      <view class="base-info">
+        <view class="section-title">无人机信息</view>
+        <view class="info-row">
+          <text class="label">无人机品牌：</text>
+          <text class="value">{{detail.drone_brand}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">无人机型号：</text>
+          <text class="value">{{detail.drone_model}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">SN码：</text>
+          <text class="value">{{detail.sn}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">飞控序列号：</text>
+          <text class="value">{{detail.flight_controller_sn}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">平台分类：</text>
+          <text class="value">{{detail.platform_type}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">空机重量：</text>
+          <text class="value">{{detail.weight_category}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">使用用途：</text>
+          <text class="value">{{detail.use_purpose}}</text>
+        </view>
+      </view>
+
+      <!-- UOM和保险信息区域 -->
+      <view class="base-info">
+        <view class="section-title">UOM和保险信息</view>
+        <view class="info-row">
+          <text class="label">UOM实名登记标识：</text>
+          <text class="value">{{detail.uom_id}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">UOM登记状态：</text>
+          <text class="value">{{detail.uom_status}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">保险状态：</text>
+          <text class="value">{{detail.insurance_status}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.insurance_end_date}}">
+          <text class="label">保险结束日期：</text>
+          <text class="value">{{detail.insurance_end_date}}</text>
+        </view>
+      </view>
+
+      <!-- 审批信息区域 -->
+      <view class="base-info">
+        <view class="section-title">审批信息</view>
+        <view class="info-row">
+          <text class="label">提交时间：</text>
+          <text class="value">{{detail.create_time_formatted}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">审批状态：</text>
+          <text class="value status {{detail.approval_status}}">
+            {{detail.approval_status == 0 ? '待审批' : (detail.approval_status == 1 ? '已通过' : '已驳回')}}
+          </text>
+        </view>
+        <view class="info-row" wx:if="{{detail.approval_status == 2 && detail.approval_remark}}">
+          <text class="label">驳回原因：</text>
+          <text class="value reject-remark">{{detail.approval_remark}}</text>
+        </view>
+      </view>
+
+      <!-- 图片预览区域（数据库拉取的图片路径） -->
+      <view class="img-area" wx:if="{{detail.id_card_front_url || detail.id_card_back_url || detail.drone_img_url || detail.drone_sn_img_url || detail.uom_screenshot_url}}">
+        <text class="img-title">上传图片</text>
+        <view class="img-list">
+          <!-- 身份证正面 -->
+          <view class="img-item" wx:if="{{detail.id_card_front_url}}">
+            <text class="img-desc">身份证正面</text>
+            <image
+              src="{{detail.id_card_front_url}}"
+              class="img-preview"
+              bindtap="previewImg"
+              data-src="{{detail.id_card_front_url}}"
+              mode="aspectFill"
+            ></image>
+          </view>
+          <!-- 身份证反面 -->
+          <view class="img-item" wx:if="{{detail.id_card_back_url}}">
+            <text class="img-desc">身份证反面</text>
+            <image
+              src="{{detail.id_card_back_url}}"
+              class="img-preview"
+              bindtap="previewImg"
+              data-src="{{detail.id_card_back_url}}"
+              mode="aspectFill"
+            ></image>
+          </view>
+          <!-- 无人机整机 -->
+          <view class="img-item" wx:if="{{detail.drone_img_url}}">
+            <text class="img-desc">无人机整机</text>
+            <image
+              src="{{detail.drone_img_url}}"
+              class="img-preview"
+              bindtap="previewImg"
+              data-src="{{detail.drone_img_url}}"
+              mode="aspectFill"
+            ></image>
+          </view>
+          <!-- SN码照片 -->
+          <view class="img-item" wx:if="{{detail.drone_sn_img_url}}">
+            <text class="img-desc">SN码实拍照</text>
+            <image
+              src="{{detail.drone_sn_img_url}}"
+              class="img-preview"
+              bindtap="previewImg"
+              data-src="{{detail.drone_sn_img_url}}"
+              mode="aspectFill"
+            ></image>
+          </view>
+          <!-- UOM登记截图 -->
+          <view class="img-item" wx:if="{{detail.uom_screenshot_url}}">
+            <text class="img-desc">UOM登记截图</text>
+            <image
+              src="{{detail.uom_screenshot_url}}"
+              class="img-preview"
+              bindtap="previewImg"
+              data-src="{{detail.uom_screenshot_url}}"
+              mode="aspectFill"
+            ></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

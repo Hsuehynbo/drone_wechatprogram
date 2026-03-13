@@ -1,0 +1,9 @@
+{
+  "name": "drone-server-cloud-function",
+  "version": "1.0.0",
+  "description": "无人机登记管理系统云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

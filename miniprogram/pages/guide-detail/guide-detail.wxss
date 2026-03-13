@@ -1,0 +1,41 @@
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f8fa;
+}
+
+.container {
+  padding: 40rpx 30rpx;
+}
+
+.guide-detail {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08);
+}
+
+.guide-icon {
+  font-size: 120rpx;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.guide-title {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.guide-content {
+  line-height: 56rpx;
+}
+
+.detail-text {
+  font-size: 30rpx;
+  color: #333;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}

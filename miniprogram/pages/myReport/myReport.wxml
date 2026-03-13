@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="header">
+    <text class="title">我的飞行报备</text>
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty-wrap" wx:elif="{{!flightReportList.length}}">
+    <image src="/images/empty.png" class="empty-icon" mode="aspectFit" />
+    <text class="empty-tip">暂无飞行报备记录</text>
+    <button class="action-btn" bindtap="gotoReport">去报备</button>
+  </view>
+
+  <view class="report-list" wx:else>
+    <view class="report-item" wx:for="{{flightReportList}}" wx:key="id" bindtap="viewFlightDetail" data-id="{{item.id}}">
+      <view class="item-header">
+        <text class="item-title">{{item.flight_date}}</text>
+      </view>
+      <view class="item-body">
+        <view class="info-row">
+          <text class="label">无人机：</text>
+          <text class="value">{{item.drone_type}} ({{item.drone_sn}})</text>
+        </view>
+        <view class="info-row">
+          <text class="label">起飞位置：</text>
+          <text class="value">{{item.flight_address}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">飞行时段：</text>
+          <text class="value">{{item.flight_start_time}} - {{item.flight_end_time}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">飞行高度：</text>
+          <text class="value">{{item.flight_height}}米</text>
+        </view>
+        <view class="info-row">
+          <text class="label">用途：</text>
+          <text class="value">{{item.flight_purpose}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">提交时间：</text>
+          <text class="value">{{item.create_time}}</text>
+        </view>
+      </view>
+      <view class="item-footer">
+        <text class="detail-hint">点击查看详情 ></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab-btn" bindtap="gotoReport">
+    <text class="fab-text">+</text>
+  </view>
+</view>

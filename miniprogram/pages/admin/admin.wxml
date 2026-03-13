@@ -1,0 +1,180 @@
+<view class="container">
+  <scroll-view
+    scroll-y
+    class="scroll-container"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="header">
+      <view class="header-content">
+        <view class="header-left">
+          <text class="title">管理员控制台</text>
+          <text class="admin-name" wx:if="{{adminInfo.roleType === 1}}">[超级管理员]</text>
+          <text class="admin-name" wx:else>{{adminInfo.realName}}</text>
+        </view>
+      </view>
+      <view class="header-actions">
+        <text class="logout-btn" bindtap="gotoManageAdmin" wx:if="{{adminInfo.roleType === 1}}">管理管理员</text>
+        <text class="logout-btn" bindtap="gotoNoFlyZone" wx:if="{{adminInfo.roleType === 1}}">禁飞区域</text>
+      </view>
+    </view>
+
+    <view class="town-selector" wx:if="{{adminInfo.roleType === 2 && adminInfo.managedTowns.length > 0}}">
+      <picker bindchange="onTownChange" value="{{selectedTownIndex + 1}}" range="{{townSelectorList}}" range-key="town_name">
+        <view class="picker-view">
+          <text class="picker-text">乡镇：{{selectedTownIndex === -1 ? '全部' : adminInfo.managedTowns[selectedTownIndex].town_name}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="type-switch">
+      <view class="type-item {{currentType === 'drone' ? 'active' : ''}}" bindtap="switchType" data-type="drone">
+        <text>无人机登记审批</text>
+      </view>
+      <view class="type-item {{currentType === 'flight' ? 'active' : ''}}" bindtap="switchType" data-type="flight">
+        <text>飞行报备查看</text>
+      </view>
+      <view class="type-item {{currentType === 'history' ? 'active' : ''}}" bindtap="switchType" data-type="history">
+        <text>审批历史</text>
+      </view>
+    </view>
+
+    <view class="tab-bar" wx:if="{{currentType === 'drone'}}">
+      <view class="tab-item {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+        <text>待审批</text>
+      </view>
+    </view>
+
+    <view class="loading-wrap" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="empty-wrap" wx:elif="{{(currentType === 'drone' && !droneList.length) || (currentType === 'flight' && !flightList.length) || (currentType === 'history' && !historyList.length)}}">
+      <text class="empty-tip">暂无记录</text>
+    </view>
+
+    <view class="list-container" wx:else>
+      <block wx:if="{{currentType === 'drone'}}">
+        <view class="list-item" wx:for="{{droneList}}" wx:key="id">
+          <view class="item-header">
+            <view class="header-left">
+              <text class="item-title">{{item.drone_type}}</text>
+              <text class="item-sub">SN：{{item.sn}}</text>
+            </view>
+            <view class="header-right">
+              <text class="town">{{item.town_name || item.town}}</text>
+              <text class="time">{{item.create_time}}</text>
+            </view>
+          </view>
+          <view class="item-body">
+            <view class="info-row">
+              <text class="label">申请人：</text>
+              <text class="value">{{item.name}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">身份证：</text>
+              <text class="value">{{item.id_card}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">用途：</text>
+              <text class="value">{{item.use_purpose}}</text>
+            </view>
+            <view class="info-row" wx:if="{{item.approval_remark}}">
+              <text class="label">备注：</text>
+              <text class="value">{{item.approval_remark}}</text>
+            </view>
+          </view>
+          <view class="item-actions">
+            <button class="detail-btn" bindtap="viewDetail" data-type="drone" data-id="{{item.id}}">查看详情</button>
+            <button class="reject-btn" bindtap="handleReject" data-type="drone" data-id="{{item.id}}">拒绝</button>
+            <button class="approve-btn" bindtap="handleApprove" data-type="drone" data-id="{{item.id}}">通过</button>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{currentType === 'flight'}}">
+        <view class="list-item" wx:for="{{flightList}}" wx:key="id">
+          <view class="item-header">
+            <view class="header-left">
+              <text class="item-title">{{item.flight_date}}</text>
+              <text class="item-sub">{{item.flight_start_time}}-{{item.flight_end_time}}</text>
+            </view>
+            <view class="header-right">
+              <text class="town">{{item.user_town}}</text>
+              <text class="time">{{item.create_time}}</text>
+            </view>
+          </view>
+          <view class="item-body">
+            <view class="info-row">
+              <text class="label">申请人：</text>
+              <text class="value">{{item.user_name}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">电话：</text>
+              <text class="value">{{item.user_phone}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">无人机：</text>
+              <text class="value">{{item.drone_type}} ({{item.drone_sn}})</text>
+            </view>
+            <view class="info-row">
+              <text class="label">起飞位置：</text>
+              <text class="value map-link" bindtap="viewMap" data-item="{{item}}">{{item.flight_address}} 📍</text>
+            </view>
+            <view class="info-row">
+              <text class="label">飞行高度：</text>
+              <text class="value">{{item.flight_height}}米</text>
+            </view>
+            <view class="info-row">
+              <text class="label">用途：</text>
+              <text class="value">{{item.flight_purpose}}</text>
+            </view>
+            <view class="info-row" wx:if="{{item.flight_remark}}">
+              <text class="label">备注：</text>
+              <text class="value">{{item.flight_remark}}</text>
+            </view>
+          </view>
+          <view class="item-actions">
+            <button class="detail-btn" bindtap="viewDetail" data-type="flight" data-id="{{item.id}}">查看详情</button>
+          </view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="list-item history-item" wx:for="{{historyList}}" wx:key="id">
+          <view class="item-body">
+            <view class="info-row">
+              <text class="label">姓名：</text>
+              <text class="value">{{item.user_name || item.applicant_name}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">手机号：</text>
+              <text class="value">{{item.user_phone || item.phone}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">无人机型号：</text>
+              <text class="value">{{item.drone_type}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">审批人：</text>
+              <text class="value">{{item.admin_name}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">审批时间：</text>
+              <text class="value">{{item.create_time_formatted}}</text>
+            </view>
+            <view class="info-row">
+              <text class="label">操作：</text>
+              <text class="value action-{{item.action}}">{{item.action === 'approve' ? '通过' : '拒绝'}}</text>
+            </view>
+          </view>
+          <view class="item-actions">
+            <button class="detail-btn" bindtap="viewHistoryDetail" data-type="{{item.approve_type}}" data-id="{{item.record_id}}">查看详情</button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,93 @@
+page {
+  background-color: #f5f7fa;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.container {
+  padding: 15rpx;
+  box-sizing: border-box;
+}
+.btn-blue {
+  background-color: #007AFF !important;
+  color: #fff !important;
+  border-radius: 10rpx;
+  margin: 20rpx 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+}
+.btn-orange {
+  background-color: #FF7A2E !important;
+  color: #fff !important;
+  border-radius: 10rpx;
+  margin: 20rpx 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+}
+.notice {
+  background-color: #fff7e8;
+  border-left: 8rpx solid #ff9f22;
+  padding: 20rpx;
+  margin: 20rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #d46f00;
+}
+.title {
+  font-size: 34rpx;
+  font-weight: bold;
+  margin: 20rpx 30rpx;
+  color: #333;
+}
+
+/* 新增：图片上传样式 */
+.upload-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-top: 15rpx;
+}
+.upload-item {
+  width: 140rpx;
+  height: 140rpx;
+  background: #f5f7fa;
+  border: 2rpx dashed #ccc;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.upload-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12rpx;
+}
+.upload-del {
+  position: absolute;
+  top: -15rpx;
+  right: -15rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #ff3333;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+}
+.upload-tip {
+  font-size: 24rpx;
+  color: #999;
+}
+.form-item-img {
+  flex-direction: column;
+  align-items: flex-start !important;
+}
+.form-item-img text {
+  margin-bottom: 15rpx !important;
+}

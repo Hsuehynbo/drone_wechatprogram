@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="header">
+    <view class="title">禁飞区域管理</view>
+    <view class="subtitle">添加或删除禁飞区域，防止用户在这些区域飞行</view>
+  </view>
+
+  <!-- 禁飞区域列表 -->
+  <view class="zone-list">
+    <view class="zone-item" wx:for="{{noFlyZones}}" wx:key="_id">
+      <view class="zone-info">
+        <view class="zone-name">{{item.name}}</view>
+        <view class="zone-detail">
+          <text class="detail-item">中心：{{item.latitude.toFixed(4)}}, {{item.longitude.toFixed(4)}}</text>
+          <text class="detail-item">半径：{{item.radius}}米</text>
+        </view>
+      </view>
+      <button class="delete-btn" bindtap="deleteNoFlyZone" data-id="{{item._id}}">删除</button>
+    </view>
+
+    <view class="empty-tip" wx:if="{{noFlyZones.length === 0}}">
+      <text class="empty-text">暂无禁飞区域</text>
+      <text class="empty-subtext">点击下方按钮添加禁飞区域</text>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <button class="add-btn" bindtap="showAddDialog">
+    <text class="add-icon">+</text>
+    <text>添加禁飞区域</text>
+  </button>
+
+  <!-- 添加对话框 -->
+  <view class="dialog-mask" wx:if="{{showDialog}}" bindtap="hideDialog">
+    <view class="dialog" catchtap>
+      <view class="dialog-header">
+        <text class="dialog-title">添加禁飞区域</text>
+        <text class="close-btn" bindtap="hideDialog">×</text>
+      </view>
+
+      <view class="dialog-body">
+        <view class="form-item">
+          <label class="item-label">区域名称 <text class="required">*</text></label>
+          <input
+            class="item-input"
+            placeholder="如：机场、军事禁区等"
+            value="{{formData.name}}"
+            bindinput="onInputChange"
+            data-field="name"
+          />
+        </view>
+
+        <view class="form-item">
+          <label class="item-label">中心位置 <text class="required">*</text></label>
+          <view class="location-picker" bindtap="chooseCenterPoint">
+            <text class="location-text">
+              {{formData.latitude && formData.longitude ?
+                formData.latitude.toFixed(6) + ', ' + formData.longitude.toFixed(6) :
+                '点击选择位置'}}
+            </text>
+            <text class="location-icon">📍</text>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <label class="item-label">禁飞半径（米） <text class="required">*</text></label>
+          <input
+            class="item-input"
+            type="number"
+            placeholder="默认500米"
+            value="{{formData.radius}}"
+            bindinput="onInputChange"
+            data-field="radius"
+          />
+        </view>
+      </view>
+
+      <view class="dialog-footer">
+        <button class="cancel-btn" bindtap="hideDialog">取消</button>
+        <button class="confirm-btn" bindtap="addNoFlyZone">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

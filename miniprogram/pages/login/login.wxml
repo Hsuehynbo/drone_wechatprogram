@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="login-header">
+    <image class="logo" src="/images/drone-icon.png" mode="aspectFit"></image>
+    <text class="title">无人机登记报备系统</text>
+    <text class="subtitle">安全飞行，合规报备</text>
+  </view>
+
+  <!-- 登录权限说明 -->
+  <view class="login-notice">
+    <view class="notice-box">
+      <view class="notice-title">🔐 登录权限说明</view>
+      <view class="notice-text">
+        <text class="notice-item">账号仅限云和县境内无人机所有者使用</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="login-form">
+    <view class="form-item">
+      <view class="input-wrapper">
+        <text class="icon">📱</text>
+        <input
+          class="input"
+          type="number"
+          maxlength="11"
+          placeholder="请输入手机号"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="input-wrapper code-wrapper">
+        <text class="icon">🔐</text>
+        <input
+          class="input"
+          type="number"
+          maxlength="6"
+          placeholder="请输入验证码"
+          value="{{code}}"
+          bindinput="onCodeInput"
+        />
+        <button class="code-btn" bindtap="sendCode" disabled="{{isSending || countdown > 0}}">
+          {{countdown > 0 ? countdown + 's' : (isSending ? '发送中...' : '获取验证码')}}
+        </button>
+      </view>
+    </view>
+
+    <!-- 隐私协议勾选 -->
+    <view class="agreement">
+      <label class="agreement-label" bindtap="toggleAgreement">
+        <view class="checkbox {{agreed ? 'checked' : ''}}">
+          <text wx:if="{{agreed}}" class="checkmark">✓</text>
+        </view>
+        <view class="agreement-text">
+          我已阅读并同意<text class="link" catchtap="showUserAgreement">《用户服务协议》</text>和<text class="link" catchtap="showPrivacyPolicy">《隐私政策》</text>
+        </view>
+      </label>
+    </view>
+
+    <button class="login-btn" bindtap="handleLogin" disabled="{{isLoading}}">
+      {{isLoading ? '登录中...' : '登录'}}
+    </button>
+  </view>
+</view>
